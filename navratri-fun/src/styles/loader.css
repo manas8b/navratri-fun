@@ -1,0 +1,284 @@
+/* ============================================================
+   loader.css – Premium Navratri Page Entrance Animation
+   ============================================================ */
+
+.page-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #080301;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+  opacity: 1;
+  transform: translateZ(0);
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s ease;
+  animation: loaderFailsafe 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  overflow: hidden;
+}
+
+.page-loader-overlay.loader-fading {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* CSS Failsafe: Guarantees overlay opacity 0, visibility hidden, and pointer-events none even if JS timers are throttled */
+@keyframes loaderFailsafe {
+  0%, 75% {
+    opacity: 1;
+    pointer-events: all;
+    visibility: visible;
+  }
+  95% {
+    opacity: 0;
+    pointer-events: none;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+}
+
+/* Ambient warm golden center glow */
+.loader-ambient-glow {
+  position: absolute;
+  width: min(480px, 90vw);
+  height: min(480px, 90vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 160, 50, 0.25) 0%, rgba(232, 118, 42, 0.08) 45%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  animation: loaderGlowPulse 1.4s ease-in-out forwards;
+}
+
+@keyframes loaderGlowPulse {
+  0% { opacity: 0; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0.5; transform: scale(1.0); }
+}
+
+/* Loader Stage Container (Unclipped, No Box Boundaries) */
+.loader-stage {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* Dandiya Stick Base (Pure vector rendering, zero rectangular filter artifacts) */
+.dandiya-stick {
+  position: absolute;
+  width: 54px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  overflow: visible;
+  will-change: transform, opacity;
+}
+
+.dandiya-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Left Dandiya Animation: Approach, Swing, Tap at ~800ms (58%), Recoil, Fade by 1200ms (88%) */
+.dandiya-left {
+  animation: dandiyaLeftTap 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes dandiyaLeftTap {
+  0% {
+    opacity: 0;
+    transform: translate(-55px, -35px) rotate(15deg) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-30px, -18px) rotate(26deg) scale(1);
+  }
+  45% {
+    /* Subtle separation before strike */
+    transform: translate(-36px, -22px) rotate(22deg) scale(1);
+  }
+  58% {
+    /* TAP at center (contact moment) */
+    transform: translate(0px, 0px) rotate(45deg) scale(1.03);
+  }
+  64% {
+    /* Subtle physical recoil */
+    transform: translate(-3px, -2px) rotate(43.5deg) scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(0px, 0px) rotate(45deg) scale(1);
+  }
+  88% {
+    /* Completely gone before website reveals */
+    opacity: 0;
+    transform: translate(0px, 0px) rotate(45deg) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0px, 0px) rotate(45deg) scale(0.95);
+  }
+}
+
+/* Right Dandiya Animation: Approach, Swing, Tap at ~800ms (58%), Recoil, Fade by 1200ms (88%) */
+.dandiya-right {
+  animation: dandiyaRightTap 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes dandiyaRightTap {
+  0% {
+    opacity: 0;
+    transform: translate(55px, 35px) rotate(-15deg) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(30px, 18px) rotate(-26deg) scale(1);
+  }
+  45% {
+    /* Subtle separation before strike */
+    transform: translate(36px, 22px) rotate(-22deg) scale(1);
+  }
+  58% {
+    /* TAP at center (contact moment) */
+    transform: translate(0px, 0px) rotate(-45deg) scale(1.03);
+  }
+  64% {
+    /* Subtle physical recoil */
+    transform: translate(3px, 2px) rotate(-43.5deg) scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(0px, 0px) rotate(-45deg) scale(1);
+  }
+  88% {
+    /* Completely gone before website reveals */
+    opacity: 0;
+    transform: translate(0px, 0px) rotate(-45deg) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0px, 0px) rotate(-45deg) scale(0.95);
+  }
+}
+
+/* Refined Sparkle Burst at Exact Crossing Point */
+.loader-sparkle-burst {
+  position: absolute;
+  width: 0;
+  height: 0;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+
+.sparkle-burst-center {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(251, 215, 134, 0.85) 45%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.2);
+  animation: centerFlash 1.4s ease forwards;
+}
+
+@keyframes centerFlash {
+  0%, 57% { opacity: 0; transform: scale(0.2); }
+  58% { opacity: 1; transform: scale(1.0); }
+  68% { opacity: 0.6; transform: scale(1.4); }
+  76%, 100% { opacity: 0; transform: scale(1.8); }
+}
+
+.burst-sparkle {
+  position: absolute;
+  left: -1.5px;
+  top: -1.5px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 5px #fbd786, 0 0 8px #e8762a;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* 4 Elegant Diamond-Spread Golden Sparkles (Travels 6-10px) */
+.bs-1 { animation: burstSparkle1 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.bs-2 { animation: burstSparkle2 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.bs-3 { animation: burstSparkle3 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.bs-4 { animation: burstSparkle4 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes burstSparkle1 {
+  0%, 57% { opacity: 0; transform: translate(0, 0) scale(0); }
+  58% { opacity: 1; transform: translate(0, 0) scale(1.2); }
+  68% { opacity: 0.85; transform: translate(-6px, -7px) scale(0.9); }
+  78%, 100% { opacity: 0; transform: translate(-10px, -11px) scale(0); }
+}
+
+@keyframes burstSparkle2 {
+  0%, 57% { opacity: 0; transform: translate(0, 0) scale(0); }
+  58% { opacity: 1; transform: translate(0, 0) scale(1.2); }
+  68% { opacity: 0.85; transform: translate(6px, -7px) scale(0.9); }
+  78%, 100% { opacity: 0; transform: translate(10px, -11px) scale(0); }
+}
+
+@keyframes burstSparkle3 {
+  0%, 57% { opacity: 0; transform: translate(0, 0) scale(0); }
+  58% { opacity: 1; transform: translate(0, 0) scale(1.2); }
+  68% { opacity: 0.85; transform: translate(-6px, 7px) scale(0.9); }
+  78%, 100% { opacity: 0; transform: translate(-10px, 11px) scale(0); }
+}
+
+@keyframes burstSparkle4 {
+  0%, 57% { opacity: 0; transform: translate(0, 0) scale(0); }
+  58% { opacity: 1; transform: translate(0, 0) scale(1.2); }
+  68% { opacity: 0.85; transform: translate(6px, 7px) scale(0.9); }
+  78%, 100% { opacity: 0; transform: translate(10px, 11px) scale(0); }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .page-loader-overlay {
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    animation: loaderFailsafeReduced 0.45s ease forwards;
+  }
+  .dandiya-left, .dandiya-right, .sparkle-burst-center, .burst-sparkle, .loader-ambient-glow {
+    animation: none !important;
+  }
+  .dandiya-left {
+    transform: rotate(45deg);
+  }
+  .dandiya-right {
+    transform: rotate(-45deg);
+  }
+  .loader-sparkle-burst {
+    display: none;
+  }
+}
+
+@keyframes loaderFailsafeReduced {
+  0%, 55% {
+    opacity: 1;
+    pointer-events: all;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+}

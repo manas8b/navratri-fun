@@ -1,0 +1,290 @@
+/* ============================================================
+   layout.css – Header, Hero Section & Background Canvas
+   ============================================================ */
+
+/* ---------- String Lights Canvas ---------- */
+#lightsCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 14px rgba(232, 192, 110, 0.35));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.brand-icon:hover {
+  transform: scale(1.08) rotate(3deg);
+}
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+.brand-text {
+  line-height: 1.25;
+}
+.brand-name {
+  font-family: 'Anek Gujarati', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.brand-sub {
+  font-family: 'Anek Gujarati', sans-serif;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* Clock & Header Right block */
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.clock-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.clock-time {
+  font-family: 'Anek Gujarati', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  min-width: 7.5ch;
+  text-align: right;
+  white-space: nowrap;
+}
+.online-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.online-text {
+  font-family: 'Anek Gujarati', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  font-weight: 500;
+  line-height: 1;
+  display: inline-block;
+}
+.online-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4caf7d;
+  box-shadow: 0 0 8px #4caf7d;
+  animation: pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+  display: inline-block;
+  position: relative;
+  top: -1.5px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: fixed;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  width: 100%;
+  max-width: 100vw;
+}
+
+.tagline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+.tagline-bar {
+  color: var(--gold-dark);
+  font-family: 'Anek Gujarati', sans-serif;
+  font-size: 0.85rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+.tagline-text {
+  font-family: 'Anek Gujarati', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.3em;
+  color: var(--gold-light);
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 20px rgba(232, 192, 110, 0.45);
+}
+
+.hero-title-motion-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+  z-index: 2;
+}
+
+.hero-icon-motion-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+  z-index: 1;
+}
+
+.hero-title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+  padding: 0 clamp(4px, 2vw, 20px);
+  gap: clamp(4px, 1.5vw, 16px);
+}
+
+.hero-title-icon {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(36px, 8.5vw, 82px);
+  height: clamp(36px, 8.5vw, 82px);
+  flex-shrink: 0;
+  overflow: visible;
+  user-select: none;
+  pointer-events: none;
+  transform-origin: center center;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85))
+          drop-shadow(0 8px 22px rgba(232, 160, 50, 0.5))
+          drop-shadow(0 0 45px rgba(245, 223, 160, 0.3));
+  animation: heroGlow 4s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.hero-title-icon-left {
+  margin-right: clamp(-14px, -1.5vw, -5px);
+}
+
+.hero-title-icon-right {
+  margin-left: clamp(-14px, -1.5vw, -5px);
+}
+
+.lotus-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.hero-title {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  font-family: 'Anek Gujarati', sans-serif;
+  font-size: clamp(4.2rem, 11.5vw, 8.2rem);
+  font-weight: 800;
+  color: transparent;
+  background: linear-gradient(180deg, #ffffff 0%, #fff4d2 22%, #f7df9d 42%, #e5b04c 68%, #b36e16 88%, #783b05 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  line-height: 1.38;
+  padding: 0.18em 0.1em;
+  margin: 0;
+  letter-spacing: 0.03em;
+  overflow: visible;
+  white-space: nowrap;
+  user-select: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85))
+          drop-shadow(0 10px 28px rgba(232, 160, 50, 0.55))
+          drop-shadow(0 20px 55px rgba(180, 80, 10, 0.4))
+          drop-shadow(0 0 85px rgba(245, 223, 160, 0.3));
+}
+
+.hero-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+  font-family: 'Anek Gujarati', sans-serif;
+  font-size: 1.15rem;
+  color: #fff4d8;
+  letter-spacing: 0.08em;
+  opacity: 0.95;
+  white-space: nowrap;
+  line-height: 1.35;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 24px rgba(232, 192, 110, 0.4);
+}
+.subtitle-bar {
+  color: var(--gold);
+  font-family: 'Anek Gujarati', sans-serif;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+.subtitle-text { font-weight: 700; }
+
+.subtitle-ornament {
+  margin-top: 6px;
+  color: var(--gold);
+  font-size: 0.95rem;
+  opacity: 0.85;
+  text-shadow: 0 0 16px rgba(232, 192, 110, 0.7);
+  animation: spinSlow 8s linear infinite;
+}

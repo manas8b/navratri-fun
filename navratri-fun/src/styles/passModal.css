@@ -1,0 +1,651 @@
+/* ============================================================
+   passModal.css – Styling for Navratri Garba VIP Pass Share Card
+   ============================================================ */
+
+/* Backdrop with Smooth Blur & Fade In/Out */
+.pass-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: var(--overlay-backdrop-bg, rgba(0, 0, 0, 0.58));
+  backdrop-filter: var(--overlay-backdrop-blur, blur(10px) saturate(130%));
+  -webkit-backdrop-filter: var(--overlay-backdrop-blur, blur(10px) saturate(130%));
+  opacity: 0;
+  pointer-events: none;
+  touch-action: none;
+  transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+}
+
+.pass-modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Modal Card with Smooth Center Scale & Fade In/Out (Vertical Luxury Poster Format) */
+.pass-modal-card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: calc(100vw - 2rem);
+  max-width: 560px;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--overlay-card-bg, rgba(14, 6, 8, 0.90));
+  border: var(--overlay-card-border, 1px solid rgba(255, 200, 110, 0.25));
+  border-radius: var(--overlay-card-radius, 24px);
+  backdrop-filter: var(--glass-blur-primary);
+  -webkit-backdrop-filter: var(--glass-blur-primary);
+  box-shadow:
+    var(--overlay-card-shadow),
+    var(--overlay-card-highlight);
+  padding: 1.25rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  outline: none;
+  z-index: 9999;
+  transform: translate(-50%, -46%) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(248, 199, 115, 0.25) transparent;
+}
+
+.pass-modal-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+.pass-modal-card::-webkit-scrollbar-thumb {
+  background: rgba(248, 199, 115, 0.25);
+  border-radius: 9999px;
+}
+
+.pass-modal-card.open {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Close Button (Matching Creator & Playlist Panels) */
+.pass-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(245, 200, 110, 0.18);
+  color: var(--cream, #fff7e6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  z-index: 10;
+}
+
+.pass-modal-close:hover {
+  background: rgba(245, 200, 110, 0.15);
+  border-color: rgba(245, 200, 110, 0.45);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+/* Header */
+.pass-modal-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.pass-modal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 1.25rem;
+  border-radius: 999px;
+  background: rgba(36, 10, 28, 0.65);
+  border: 1px solid rgba(235, 52, 95, 0.45);
+  box-shadow: 0 0 18px rgba(235, 52, 95, 0.16);
+  font-family: 'Anek Gujarati', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.pass-sun-icon {
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(0 0 5px rgba(255, 152, 0, 0.7));
+  flex-shrink: 0;
+}
+
+.pass-badge-pink {
+  color: #ff3e72;
+}
+
+.pass-badge-gold {
+  color: #ffb74d;
+}
+
+.pass-modal-title {
+  font-family: 'Anek Gujarati', system-ui, sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.pass-title-white {
+  color: #ffffff;
+}
+
+.pass-title-navratri {
+  color: #ff4245;
+  font-weight: 800;
+}
+
+.pass-title-fun {
+  color: #ff2b7a;
+  font-weight: 800;
+}
+
+.pass-title-pass {
+  color: #ffbe3b;
+  font-weight: 700;
+}
+
+.pass-modal-subtitle {
+  font-family: 'Anek Gujarati', system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f0e6f6;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.pass-sub-brand {
+  color: #ff2d60;
+  font-weight: 700;
+}
+
+/* Preview Wrapper & Pass Card */
+.pass-preview-wrapper {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0;
+}
+
+/* ============================================================
+   Ceremonial Navratri Festival Pass Loading Sequence
+   ============================================================ */
+
+/* Stable 9:16 Festive Pass Loading Frame (Zero Layout Shift) */
+.pass-loading-state {
+  position: relative;
+  width: auto;
+  max-width: 440px;
+  aspect-ratio: 9 / 16;
+  height: min(68vh, 640px);
+  max-height: min(68vh, 640px);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2.2rem 1.6rem;
+  background: radial-gradient(ellipse 90% 70% at 50% 32%, #1a070e 0%, #110508 55%, #080204 100%);
+  border: 1.5px solid rgba(248, 199, 115, 0.35);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(248, 199, 115, 0.12);
+  overflow: hidden;
+  box-sizing: border-box;
+  transform: scale(1);
+  opacity: 1;
+  transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+}
+
+/* Exit Transition during Reveal Phase */
+.pass-loading-state.is-exiting {
+  opacity: 0;
+  transform: scale(0.985);
+  pointer-events: none;
+}
+
+/* 1. Delicate Inset Festive Gold Border */
+.ceremonial-frame {
+  position: absolute;
+  inset: 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(248, 199, 115, 0.22);
+  pointer-events: none;
+  z-index: 1;
+}
+.ceremonial-frame::before {
+  content: '✦';
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  font-size: 10px;
+  color: rgba(248, 199, 115, 0.45);
+}
+.ceremonial-frame::after {
+  content: '✦';
+  position: absolute;
+  bottom: 5px;
+  right: 7px;
+  font-size: 10px;
+  color: rgba(248, 199, 115, 0.45);
+}
+
+/* Soft Ambient Center Glow Behind Motif */
+.ceremonial-ambient-glow {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(248, 199, 115, 0.12) 0%, rgba(255, 152, 0, 0.05) 50%, transparent 75%);
+  filter: blur(16px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 3. Central Ceremonial Navratri Motif */
+.ceremonial-motif {
+  position: relative;
+  width: 114px;
+  height: 114px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  user-select: none;
+  pointer-events: none;
+}
+
+.ceremonial-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* SVG Transform Centers for Smooth Rotation & Scaling */
+.ceremonial-arc-outer,
+.ceremonial-arc-middle,
+.ceremonial-arc-inner,
+.ceremonial-center-symbol {
+  transform-origin: 60px 60px;
+}
+
+/* Outer Arc: Slow 6.2s continuous clockwise rotation */
+.ceremonial-arc-outer {
+  animation: spinCeremonialOuter 6.2s linear infinite;
+}
+
+/* Middle Arc: Medium 4.4s reverse counter-clockwise rotation */
+.ceremonial-arc-middle {
+  animation: spinCeremonialMiddle 4.4s linear infinite;
+}
+
+/* Inner Arc: Delicate 3.2s rotation */
+.ceremonial-arc-inner {
+  animation: spinCeremonialInner 3.2s linear infinite;
+}
+
+/* Central Navratri Sun & Diya: Subtle Breathing & Warm Glow Pulse */
+.ceremonial-center-symbol {
+  animation: ceremonialBreathe 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes spinCeremonialOuter {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinCeremonialMiddle {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes spinCeremonialInner {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ceremonialBreathe {
+  0% {
+    transform: scale(0.98);
+    filter: drop-shadow(0 0 5px rgba(255, 152, 0, 0.4));
+  }
+  100% {
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 12px rgba(255, 152, 0, 0.7));
+  }
+}
+
+/* 4. Loading Text Hierarchy: Gujarati-First, Calm & Centered */
+.ceremonial-text-block {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+}
+
+.ceremonial-brand {
+  font-family: 'Anek Gujarati', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #f8c773;
+  text-transform: uppercase;
+  animation: ceremonialTextFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.ceremonial-title {
+  font-family: 'Anek Gujarati', sans-serif;
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.02em;
+  animation: ceremonialTextFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+.ceremonial-subtitle {
+  font-family: 'Anek Gujarati', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: rgba(255, 245, 230, 0.72);
+  margin: 0;
+  animation: ceremonialTextFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
+}
+
+@keyframes ceremonialTextFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 5. Three-Dot Sequential Breathing Indicator */
+.ceremonial-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 0.4rem;
+  animation: ceremonialTextFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+
+.ceremonial-dots span {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: #f8c773;
+  opacity: 0.25;
+  animation: ceremonialDotBreathe 1.35s infinite ease-in-out both;
+}
+
+.ceremonial-dots span:nth-child(1) { animation-delay: 0s; }
+.ceremonial-dots span:nth-child(2) { animation-delay: 0.22s; }
+.ceremonial-dots span:nth-child(3) { animation-delay: 0.44s; }
+
+@keyframes ceremonialDotBreathe {
+  0%, 80%, 100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.18);
+    box-shadow: 0 0 6px rgba(248, 199, 115, 0.6);
+  }
+}
+
+/* ============================================================
+   Pass Reveal Sequence (Silky Cross-Fade & Sharpen)
+   ============================================================ */
+
+.pass-image-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* During Reveal, Layer Over Loader Container with Zero Layout Shift */
+.pass-image-container.is-revealing {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  animation: ceremonialPassReveal 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ceremonialPassReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+    filter: blur(3px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+.pass-image-container:hover {
+  transform: scale(1.012);
+}
+
+.pass-rendered-img {
+  width: auto;
+  max-width: 440px;
+  aspect-ratio: 9 / 16;
+  max-height: min(68vh, 640px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 20px;
+  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.65));
+}
+
+/* Modal Actions: Prominent Centered Rounded Pill Buttons */
+.pass-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  width: 100%;
+}
+
+.pass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.8rem;
+  min-width: 140px;
+  min-height: 42px;
+  border-radius: 9999px;
+  font-family: 'Anek Gujarati', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  border: 1px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.pass-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Primary Share Button (Stronger Gold-Filled Treatment) */
+.pass-btn-primary {
+  background: linear-gradient(135deg, #ffd695 0%, #f8c773 50%, #e69d30 100%);
+  color: #14050a;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 
+    0 4px 18px rgba(248, 199, 115, 0.38),
+    0 0 16px rgba(248, 199, 115, 0.22);
+}
+
+.pass-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ffe1a6 0%, #ffd284 50%, #f0af45 100%);
+  transform: translateY(-2.5px) scale(1.02);
+  box-shadow: 
+    0 7px 24px rgba(248, 199, 115, 0.52),
+    0 0 22px rgba(248, 199, 115, 0.32);
+}
+
+.pass-btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Secondary Save Button (Darker Outlined Treatment with Deep Wine Tint) */
+.pass-btn-secondary {
+  background: rgba(22, 9, 13, 0.78);
+  border: 1.4px solid rgba(248, 199, 115, 0.42);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #f8c773;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.pass-btn-secondary:hover:not(:disabled) {
+  background: rgba(38, 15, 22, 0.92);
+  border-color: rgba(248, 199, 115, 0.75);
+  color: #ffffff;
+  transform: translateY(-2.5px) scale(1.02);
+  box-shadow: 
+    0 7px 22px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(248, 199, 115, 0.28);
+}
+
+.pass-btn-secondary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Responsive Button Text */
+.pass-btn-text-desktop {
+  display: inline;
+}
+
+.pass-btn-text-mobile {
+  display: none;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 680px) {
+  .pass-modal-card {
+    width: calc(100vw - 1rem);
+    max-width: 440px;
+    max-height: calc(100dvh - 1.25rem);
+    padding: 0.95rem 0.85rem;
+    gap: 0.65rem;
+    border-radius: 20px;
+  }
+
+  .pass-preview-wrapper {
+    padding: 0;
+  }
+
+  .pass-loading-state {
+    height: min(66vh, 560px);
+    max-height: min(66vh, 560px);
+    gap: 1.1rem;
+    padding: 1.4rem 1rem;
+  }
+
+  .ceremonial-motif {
+    width: 98px;
+    height: 98px;
+  }
+
+  .ceremonial-title {
+    font-size: 1.1rem;
+  }
+
+  .ceremonial-subtitle {
+    font-size: 0.82rem;
+  }
+
+  .pass-rendered-img {
+    max-height: min(66vh, 560px);
+  }
+
+  .pass-modal-subtitle {
+    font-size: 0.84rem;
+  }
+
+  /* Keep exact same button size on mobile */
+  .pass-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1.1rem;
+  }
+
+  .pass-btn {
+    padding: 0.6rem 1.8rem;
+    min-width: 140px;
+    min-height: 42px;
+    font-size: 0.98rem;
+    gap: 0.55rem;
+  }
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .ceremonial-arc-outer,
+  .ceremonial-arc-middle,
+  .ceremonial-arc-inner,
+  .ceremonial-center-symbol,
+  .ceremonial-dots span,
+  .pass-image-container.is-revealing,
+  .pass-loading-state.is-exiting {
+    animation: none !important;
+    transition: opacity 0.25s ease !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .ceremonial-dots span {
+    opacity: 0.75 !important;
+  }
+}

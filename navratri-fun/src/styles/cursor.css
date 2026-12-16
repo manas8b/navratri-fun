@@ -1,0 +1,160 @@
+/* ============================================================
+   cursor.css – Luxury Custom Cursor & Magnetic Interactions
+   ============================================================ */
+
+/* Hide native cursor only when custom cursor is active on fine-pointer desktop */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor button,
+  html.has-custom-cursor a,
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor [role="slider"],
+  html.has-custom-cursor .progress-bar-wrap,
+  html.has-custom-cursor .ctrl-btn,
+  html.has-custom-cursor .play-btn,
+  html.has-custom-cursor .queue-item,
+  html.has-custom-cursor .shortcut-pill,
+  html.has-custom-cursor .shortcut-key-btn,
+  html.has-custom-cursor .brand-icon,
+  html.has-custom-cursor .queue-close,
+  html.has-custom-cursor .queue-tab-btn,
+  html.has-custom-cursor .queue-fav-mode-control,
+  html.has-custom-cursor .fav-mode-label,
+  html.has-custom-cursor .fav-switch-track {
+    cursor: none !important;
+  }
+
+  /* Preserve native text editing cursor */
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor [contenteditable="true"],
+  html.has-custom-cursor .queue-search-input {
+    cursor: text !important;
+  }
+}
+
+/* Custom Cursor Root Container (Unclipped, maximum viewport z-index) */
+.custom-cursor-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none !important;
+  z-index: 2147483647;
+  overflow: visible;
+  user-select: none;
+}
+
+/* Center Dot (Immediate response, crisp solid gold/white with dark outline for contrast) */
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 0.5px solid rgba(232, 192, 110, 0.95);
+  box-shadow: 0 0 6px rgba(245, 223, 160, 0.95), 0 0 12px rgba(232, 118, 42, 0.65), 0 1px 2px rgba(0, 0, 0, 0.85);
+  pointer-events: none !important;
+  will-change: transform, opacity;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 2147483647;
+}
+
+/* Outer Ring (Smooth inertia trailing, gold luxury glow) */
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 235, 185, 0.85);
+  background: rgba(232, 160, 50, 0.04);
+  box-shadow: 0 0 12px rgba(232, 160, 50, 0.35), inset 0 0 8px rgba(245, 223, 160, 0.18), 0 2px 6px rgba(0, 0, 0, 0.4);
+  pointer-events: none !important;
+  will-change: transform, opacity;
+  opacity: 0;
+  transition: opacity 0.2s ease,
+              width 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              box-shadow 0.2s ease,
+              background 0.2s ease;
+  z-index: 2147483647;
+}
+
+/* Interactive Hover State (Controls, Buttons, Links) */
+.custom-cursor-ring.is-hovering-interactive {
+  width: 46px;
+  height: 46px;
+  border-color: rgba(255, 245, 215, 0.95);
+  background: rgba(232, 118, 42, 0.10);
+  box-shadow: 0 0 22px rgba(232, 160, 50, 0.55), inset 0 0 12px rgba(255, 225, 160, 0.3), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Main Gujarati Title Hover State (Subtle grandeur expansion) */
+.custom-cursor-ring.is-hovering-title {
+  width: 38px;
+  height: 38px;
+  border-color: rgba(255, 235, 185, 0.9);
+  background: rgba(245, 223, 160, 0.06);
+  box-shadow: 0 0 24px rgba(245, 223, 160, 0.5), inset 0 0 10px rgba(245, 223, 160, 0.22);
+}
+
+/* Mouse Pressed / Active State */
+.custom-cursor-ring.is-pressed {
+  transform-origin: center center;
+  border-color: #ffffff;
+  box-shadow: 0 0 24px rgba(232, 160, 50, 0.7), inset 0 0 14px rgba(255, 225, 160, 0.4);
+}
+
+/* Hidden State (When pointer leaves window or hovers text input) */
+.custom-cursor-dot.is-hidden,
+.custom-cursor-ring.is-hidden,
+.custom-cursor-dot.is-text-input {
+  opacity: 0 !important;
+}
+
+/* Magnetic Element Smoothing */
+.play-btn,
+.ctrl-btn,
+.brand-icon,
+.shortcut-pill,
+.shortcut-key-btn,
+.queue-close,
+.queue-tab-btn {
+  will-change: transform;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.2s ease,
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+/* Touch & Coarse Devices: Hide Custom Cursor Completely */
+@media (hover: none) or (pointer: coarse) {
+  .custom-cursor-container {
+    display: none !important;
+  }
+}
+
+/* Reduced Motion Mode: Immediate tracking without trailing lag */
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor-ring {
+    transition: none !important;
+    box-shadow: 0 0 6px rgba(232, 160, 50, 0.25) !important;
+  }
+  .play-btn,
+  .ctrl-btn,
+  .brand-icon,
+  .shortcut-pill,
+  .shortcut-key-btn,
+  .queue-close,
+  .queue-tab-btn {
+    transform: none !important;
+  }
+}

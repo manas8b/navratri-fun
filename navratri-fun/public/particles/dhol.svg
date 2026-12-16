@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="dholBodyGrad" x1="14" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBD786" />
+      <stop offset="35%" stop-color="#F7A01D" />
+      <stop offset="80%" stop-color="#E85D04" />
+      <stop offset="100%" stop-color="#B84400" />
+    </linearGradient>
+    <linearGradient id="drumHeadGrad" x1="0" y1="20" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5D7" />
+      <stop offset="50%" stop-color="#FBD786" />
+      <stop offset="100%" stop-color="#F7A01D" />
+    </linearGradient>
+  </defs>
+
+  <!-- Dhol Barrel Body (Bulging Cylinder) -->
+  <path d="M14 20 C22 15, 42 15, 50 20 L50 44 C42 49, 22 49, 14 44 Z" fill="url(#dholBodyGrad)" />
+
+  <!-- Dhol Center Waist Ring Band -->
+  <path d="M30 16.5 C31.3 16.2, 32.7 16.2, 34 16.5 L34 47.5 C32.7 47.8, 31.3 47.8, 30 47.5 Z" fill="#FFF5D7" />
+
+  <!-- Traditional Golden Cross-Lacing Ropes (W / M Zig-Zag Ropes) -->
+  <polyline points="14,20 23,46.5 32,16.5 41,46.5 50,20" stroke="#FFF5D7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <polyline points="14,44 23,17.5 32,47.5 41,17.5 50,44" stroke="#FFF5D7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Left Drum Head (Skin Rim) -->
+  <ellipse cx="14" cy="32" rx="4" ry="12" fill="url(#drumHeadGrad)" stroke="#B84400" stroke-width="1" />
+  <ellipse cx="14" cy="32" rx="2" ry="7" fill="#6A2000" />
+
+  <!-- Right Drum Head (Skin Rim) -->
+  <ellipse cx="50" cy="32" rx="4" ry="12" fill="url(#drumHeadGrad)" stroke="#B84400" stroke-width="1" />
+  <ellipse cx="50" cy="32" rx="2" ry="7" fill="#6A2000" />
+
+  <!-- Dhol Wooden Rims -->
+  <path d="M13 19 C14 19, 15 20, 15 32 C15 44, 14 45, 13 45" stroke="#FBD786" stroke-width="1.5" />
+  <path d="M51 19 C50 19, 49 20, 49 32 C49 44, 50 45, 51 45" stroke="#FBD786" stroke-width="1.5" />
+
+  <!-- Dhol Hanging Strap Loops -->
+  <circle cx="24" cy="18" r="1.8" fill="#FFF5D7" />
+  <circle cx="40" cy="18" r="1.8" fill="#FFF5D7" />
+</svg>

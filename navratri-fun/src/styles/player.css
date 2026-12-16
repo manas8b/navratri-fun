@@ -1,0 +1,609 @@
+/* ============================================================
+   player.css – Music Player, Scrubber, Album Art & Playback Controls
+   ============================================================ */
+
+/* ---------- Player Wrapper & Container ---------- */
+.player-wrapper {
+  position: fixed;
+  bottom: 115px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  backface-visibility: hidden;
+  z-index: 40;
+  width: min(860px, 94vw);
+}
+
+/* Disable pointer interactions on player controls when playlist is open */
+.player-wrapper.queue-open {
+  pointer-events: none !important;
+  user-select: none !important;
+}
+.player-wrapper.queue-open * {
+  pointer-events: none !important;
+}
+
+/* Dynamic Ambient Glow behind the Player Card */
+.player-ambient-glow {
+  position: absolute;
+  inset: -14px -20px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 50%,
+    var(--ambient-color, rgba(232, 118, 42, 0.35)) 0%,
+    rgba(232, 118, 42, 0.08) 50%,
+    transparent 80%
+  );
+  filter: blur(28px);
+  opacity: 0.45;
+  z-index: -2;
+  pointer-events: none;
+  transform: translateZ(0);
+  transition: background 1.2s cubic-bezier(0.2, 0.9, 0.4, 1), opacity 0.8s ease, filter 1.2s ease;
+  contain: layout style paint;
+}
+.player-ambient-glow.playing {
+  opacity: 0.75;
+  filter: blur(34px);
+}
+
+/* Waveform / Equalizer Visualizer */
+.player-waveform-wrap {
+  position: absolute;
+  bottom: 85%;
+  left: 5%;
+  right: 5%;
+  height: 56px;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  filter: blur(4px);
+  transition: opacity 1.2s cubic-bezier(0.2, 0.9, 0.4, 1), transform 1.2s cubic-bezier(0.2, 0.9, 0.4, 1), filter 1.2s ease;
+  contain: layout style paint;
+}
+.player-waveform-wrap.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: drop-shadow(0 -4px 16px rgba(245, 223, 160, 0.5));
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.waveform-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Main Pill Player Glassmorphism Card */
+.player {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+  backdrop-filter: var(--glass-blur-primary);
+  -webkit-backdrop-filter: var(--glass-blur-primary);
+  padding: 10px 24px 10px 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 18px;
+  box-shadow: var(--glass-shadow-card), var(--glass-highlight), inset 0 -1px 1px rgba(0, 0, 0, 0.35);
+  transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateZ(0);
+  overflow: visible;
+}
+.player:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 28px rgba(232, 192, 110, 0.20), inset 0 1px 2px rgba(255, 255, 255, 0.28);
+}
+.player.playing {
+  border-color: rgba(255, 220, 160, 0.32);
+  box-shadow: var(--glass-shadow-card), var(--glass-highlight), inset 0 -1px 1px rgba(0, 0, 0, 0.35),
+    0 0 16px rgba(232, 192, 110, 0.16);
+}
+
+/* Album Art */
+.album-art-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.album-art {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.album-art-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 0 16px rgba(232, 192, 110, 0.15);
+  transition: box-shadow 0.4s ease;
+}
+
+/* Subtle glossy specular reflection on vinyl disc surface */
+.album-art-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 36%, transparent 65%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Subtle warm golden playing glow */
+.album-art.playing .album-art-inner {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55), 0 0 22px rgba(232, 192, 110, 0.28), 0 0 6px rgba(245, 223, 160, 0.35);
+}
+
+.album-art-img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  will-change: transform;
+}
+.album-cover-img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.album-cover-fallback {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  background: radial-gradient(circle, #3d1808, #1a0802);
+}
+
+/* Realistic CD / Disc Center Spindle Hole */
+.disc-center-hole {
+  position: absolute;
+  width: 18%;
+  aspect-ratio: 1 / 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(20, 10, 5, 0.62);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.7),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Player Center Column */
+.player-center {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+  padding: 4px 0;
+}
+
+/* Track Info */
+.track-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.track-name-wrap {
+  overflow: hidden;
+  height: auto;
+  min-height: 1.8em;
+  display: flex;
+  align-items: center;
+  padding: 2px 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.track-name {
+  font-family: 'Anek Gujarati', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  line-height: 1.5;
+  padding: 3px 0;
+  display: block;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  transform-origin: left center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.track-name.title-gu {
+  font-family: 'Anek Gujarati', sans-serif;
+  letter-spacing: 0.02em;
+}
+.track-name.title-en {
+  font-family: 'Anek Gujarati', sans-serif;
+  letter-spacing: 0.04em;
+  color: #fff9ed;
+}
+.track-artist {
+  font-family: 'Anek Gujarati', sans-serif;
+  font-size: 0.78rem;
+  color: rgba(250, 240, 220, 0.72);
+  letter-spacing: 0.02em;
+  margin-top: 1px;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  line-height: 1.35;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Progress & Scrubber */
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  padding: 0;
+  height: 24px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+.time-current, .time-total {
+  font-size: 0.72rem;
+  color: rgba(250, 240, 220, 0.70);
+  font-family: 'Anek Gujarati', sans-serif;
+  font-weight: 600;
+  flex-shrink: 0;
+  min-width: 38px;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.time-total { text-align: right; }
+
+.progress-bar-wrap {
+  flex: 1;
+  cursor: pointer;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 4px 0;
+  box-sizing: border-box;
+  outline: none;
+  overflow: visible;
+}
+.progress-bar {
+  position: relative;
+  width: 100%;
+  height: 3.5px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  overflow: visible;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: height 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.2s ease;
+}
+.progress-bar-wrap:hover .progress-bar,
+.progress-bar-wrap:focus-visible .progress-bar {
+  height: 5.5px;
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2), 0 0 6px rgba(255, 220, 160, 0.15);
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d9531e, #e8762a 50%, #f7d070 100%);
+  border-radius: 10px;
+  transition: width 0.15s linear;
+  box-shadow: 0 0 4px rgba(232, 118, 42, 0.35);
+  position: relative;
+}
+.player.playing .progress-fill {
+  animation: progressGlowPulse 4s ease-in-out infinite alternate;
+}
+.progress-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.85);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 50%, #fff2d0 100%);
+  border: 1.5px solid #e8762a;
+  /* Subtle, restrained highlight & golden halo */
+  box-shadow:
+    0 0 3px rgba(255, 255, 255, 0.65),
+    0 0 7px rgba(232, 140, 40, 0.35),
+    0 1px 3px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease,
+    left 0.15s linear;
+}
+.progress-bar-wrap:hover .progress-thumb,
+.progress-bar-wrap:focus-visible .progress-thumb {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.18);
+  box-shadow:
+    0 0 4px rgba(255, 255, 255, 0.8),
+    0 0 9px rgba(245, 180, 70, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.45);
+}
+.progress-bar-wrap:active .progress-thumb {
+  transform: translate(-50%, -50%) scale(1.25);
+  box-shadow:
+    0 0 5px rgba(255, 255, 255, 0.85),
+    0 0 10px rgba(245, 180, 70, 0.5),
+    0 2px 5px rgba(0, 0, 0, 0.5);
+}
+.progress-bar-wrap:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Playback Control Buttons */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.ctrl-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(250, 240, 220, 0.78);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.ctrl-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ctrl-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    transform: translateY(-2px) scale(1.08);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 14px rgba(245, 223, 160, 0.25);
+  }
+}
+.ctrl-btn:active {
+  transform: translateY(1px) scale(0.92) !important;
+}
+.ctrl-btn.active {
+  color: var(--gold);
+  background: rgba(232, 118, 42, 0.22);
+  border-color: rgba(255, 220, 160, 0.35);
+  box-shadow: 0 0 14px rgba(232, 118, 42, 0.35);
+}
+.ctrl-btn.fav-btn.active {
+  color: #ff5252;
+  background: rgba(255, 82, 82, 0.16);
+  border-color: rgba(255, 120, 120, 0.35);
+  box-shadow: 0 0 14px rgba(255, 82, 82, 0.35);
+}
+.ctrl-btn.fav-btn.active svg {
+  animation: favHeartPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes favHeartPop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.ctrl-btn.volume-btn.muted {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.12);
+}
+
+.ctrl-btn.pass-ctrl-btn:hover {
+  color: #f8c773;
+  background: rgba(248, 199, 115, 0.16);
+  border-color: rgba(248, 199, 115, 0.4);
+  box-shadow: 0 0 16px rgba(248, 199, 115, 0.35);
+}
+
+
+/* Volume Control Group & Expandable Slider */
+.volume-control-group {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  flex-shrink: 0;
+  padding: 0;
+  margin: 0;
+  vertical-align: middle;
+}
+
+/* Collapsed by default on desktop */
+.volume-slider-wrap {
+  position: relative;
+  width: 0;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: width 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.22s ease,
+              margin 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              padding 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: width, opacity, margin;
+}
+
+/* Expanded on hover, focus, or active drag */
+.volume-control-group:hover .volume-slider-wrap,
+.volume-control-group:focus-within .volume-slider-wrap,
+.volume-slider-wrap:focus,
+.volume-slider-wrap:focus-visible,
+.volume-control-group.is-dragging .volume-slider-wrap {
+  width: 78px;
+  opacity: 1;
+  padding: 4px 0;
+  margin-left: 8px;
+  margin-right: 6px;
+  pointer-events: auto;
+  overflow: visible;
+}
+
+.volume-slider-wrap:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.volume-slider-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  overflow: visible;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: height 0.18s ease, background 0.18s ease;
+}
+
+.volume-control-group:hover .volume-slider-track,
+.volume-slider-wrap:focus-visible .volume-slider-track,
+.volume-control-group.is-dragging .volume-slider-track {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.volume-slider-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d9531e, #e8762a 50%, #f7d070);
+  border-radius: 999px;
+  box-shadow: 0 0 4px rgba(232, 118, 42, 0.35);
+  transition: width 0.06s linear;
+}
+
+.volume-slider-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 50%, #fff2d0);
+  border: 1.5px solid #e8762a;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.65), 0 0 6px rgba(232, 140, 40, 0.35), 0 1px 3px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.06s linear;
+}
+
+.volume-control-group:hover .volume-slider-thumb,
+.volume-slider-wrap:hover .volume-slider-thumb,
+.volume-slider-wrap:focus-visible .volume-slider-thumb,
+.volume-control-group.is-dragging .volume-slider-thumb {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.15);
+  transition: opacity 0.18s ease 0.04s, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.04s, left 0.06s linear;
+}
+
+.volume-slider-wrap:active .volume-slider-thumb,
+.volume-control-group.is-dragging .volume-slider-thumb {
+  transform: translate(-50%, -50%) scale(1.22);
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.85), 0 0 9px rgba(245, 180, 70, 0.5);
+}
+
+.play-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #f4dfa2 !important;
+  color: #1a0a02 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 24px rgba(244, 223, 162, 0.45);
+  border: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  margin: 0;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.play-btn:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .play-btn:hover {
+    background: #fff2c8 !important;
+    transform: scale(1.08) !important;
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.45), 0 0 34px rgba(244, 223, 162, 0.8);
+  }
+}
+
+.play-btn:active {
+  transform: scale(0.92) !important;
+  transition: transform 0.1s ease !important;
+}
+
+.play-icon-wrap {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  transform-origin: center center;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+.play-icon-wrap svg {
+  display: block;
+  margin: 0;
+  padding: 0;
+}

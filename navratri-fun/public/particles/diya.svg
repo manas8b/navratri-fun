@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="flameGrad" x1="32" y1="6" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="25%" stop-color="#FFF5D7" />
+      <stop offset="60%" stop-color="#FBD786" />
+      <stop offset="85%" stop-color="#F7A01D" />
+      <stop offset="100%" stop-color="#E85D04" />
+    </linearGradient>
+    <linearGradient id="diyaBody" x1="12" y1="32" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBD786" />
+      <stop offset="45%" stop-color="#F7A01D" />
+      <stop offset="100%" stop-color="#E85D04" />
+    </linearGradient>
+    <linearGradient id="diyaRim" x1="10" y1="30" x2="54" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5D7" />
+      <stop offset="50%" stop-color="#FBD786" />
+      <stop offset="100%" stop-color="#F7A01D" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Flame Glow Halo -->
+  <circle cx="32" cy="22" r="14" fill="#F7A01D" fill-opacity="0.22" />
+
+  <!-- Main Flame -->
+  <path d="M32 6 C34 14, 42 20, 42 27 C42 33, 37.5 37, 32 37 C26.5 37, 22 33, 22 27 C22 20, 30 14, 32 6 Z" fill="url(#flameGrad)" />
+
+  <!-- Inner Core Flame -->
+  <path d="M32 14 C33.5 19, 37 23, 37 28 C37 31.5, 34.8 34, 32 34 C29.2 34, 27 31.5, 27 28 C27 23, 30.5 19, 32 14 Z" fill="#FFFDF0" />
+
+  <!-- Diya Clay Oil Basin -->
+  <path d="M12 34 C12 34, 16 52, 32 52 C48 52, 52 34, 52 34 C52 34, 46 44, 32 44 C18 44, 12 34, 12 34 Z" fill="url(#diyaBody)" />
+
+  <!-- Diya Upper Lip/Rim -->
+  <ellipse cx="32" cy="34" rx="20" ry="4.5" fill="url(#diyaRim)" />
+  <ellipse cx="32" cy="34" rx="16" ry="2.8" fill="#B84400" />
+  <ellipse cx="32" cy="34" rx="14" ry="2.2" fill="#E85D04" />
+
+  <!-- Diya Stand / Base -->
+  <path d="M26 51 L24 57 C24 58, 40 58, 40 57 L38 51 Z" fill="url(#diyaBody)" />
+  <ellipse cx="32" cy="57" rx="9" ry="2" fill="#FBD786" />
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <radialGradient id="sparkleCoreGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="30%" stop-color="#FFF5D7" />
+      <stop offset="70%" stop-color="#FBD786" />
+      <stop offset="100%" stop-color="#F7A01D" />
+    </radialGradient>
+    <linearGradient id="rayGradV" x1="32" y1="4" x2="32" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBD786" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#FFF5D7" />
+      <stop offset="100%" stop-color="#FBD786" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="rayGradH" x1="4" y1="32" x2="60" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBD786" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#FFF5D7" />
+      <stop offset="100%" stop-color="#FBD786" stop-opacity="0.1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Ambient Glow -->
+  <circle cx="32" cy="32" r="18" fill="#F7A01D" fill-opacity="0.15" />
+
+  <!-- Diagonal Sub-Rays (Rotated 45 deg) -->
+  <g transform="rotate(45 32 32)">
+    <path d="M32 12 Q32 32 12 32 Q32 32 32 52 Q32 32 52 32 Q32 32 32 12 Z" fill="#F7A01D" fill-opacity="0.75" />
+    <path d="M32 16 Q32 32 16 32 Q32 32 32 48 Q32 32 48 32 Q32 32 32 16 Z" fill="#FBD786" />
+  </g>
+
+  <!-- Major 4-Point Star Rays (North, South, East, West) -->
+  <path d="M32 4 Q32 32 4 32 Q32 32 32 60 Q32 32 60 32 Q32 32 32 4 Z" fill="url(#sparkleCoreGrad)" />
+
+  <!-- Inner Diamond Highlight Star -->
+  <path d="M32 16 Q32 32 16 32 Q32 32 32 48 Q32 32 48 32 Q32 32 32 16 Z" fill="#FFFDF0" />
+
+  <!-- Radiant Center Core Dot -->
+  <circle cx="32" cy="32" r="4" fill="#FFFFFF" />
+  <circle cx="32" cy="32" r="2" fill="#FFF5D7" />
+
+  <!-- Delicate Accent Starlight Dots on Cardinal Points -->
+  <circle cx="32" cy="8" r="1.2" fill="#FFF5D7" />
+  <circle cx="32" cy="56" r="1.2" fill="#FFF5D7" />
+  <circle cx="8" cy="32" r="1.2" fill="#FFF5D7" />
+  <circle cx="56" cy="32" r="1.2" fill="#FFF5D7" />
+</svg>

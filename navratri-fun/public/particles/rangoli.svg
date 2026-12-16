@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <radialGradient id="rangoliCenter" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="40%" stop-color="#FFF5D7" />
+      <stop offset="80%" stop-color="#FBD786" />
+      <stop offset="100%" stop-color="#F7A01D" />
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Geometric Ring -->
+  <circle cx="32" cy="32" r="28" stroke="#FBD786" stroke-width="1.2" stroke-dasharray="3, 3" />
+
+  <!-- 8 Cardinal & Diagonal Lotus Petal Arcs -->
+  <g fill="#F7A01D" fill-opacity="0.85" stroke="#FFF5D7" stroke-width="0.8">
+    <!-- North -->
+    <path d="M32 4 C36 14, 38 20, 32 24 C26 20, 28 14, 32 4 Z" />
+    <!-- South -->
+    <path d="M32 60 C36 50, 38 44, 32 40 C26 44, 28 50, 32 60 Z" />
+    <!-- East -->
+    <path d="M60 32 C50 36, 44 38, 40 32 C44 26, 50 28, 60 32 Z" />
+    <!-- West -->
+    <path d="M4 32 C14 36, 20 38, 24 32 C20 26, 14 28, 4 32 Z" />
+    <!-- North-East -->
+    <path d="M51.8 12.2 C45.5 20.7, 42 25, 37.7 20.7 C39 16.4, 43.3 12.9, 51.8 12.2 Z" />
+    <!-- South-West -->
+    <path d="M12.2 51.8 C18.5 43.3, 22 39, 26.3 43.3 C25 47.6, 20.7 51.1, 12.2 51.8 Z" />
+    <!-- South-East -->
+    <path d="M51.8 51.8 C43.3 45.5, 39 42, 43.3 37.7 C47.6 39, 51.1 43.3, 51.8 51.8 Z" />
+    <!-- North-West -->
+    <path d="M12.2 12.2 C20.7 18.5, 25 22, 20.7 26.3 C16.4 25, 12.9 20.7, 12.2 12.2 Z" />
+  </g>
+
+  <!-- Mid Concentric Saffron Ring -->
+  <circle cx="32" cy="32" r="14" fill="#E85D04" stroke="#FBD786" stroke-width="1.2" />
+
+  <!-- Inner 8-Point Golden Star -->
+  <g transform="rotate(22.5 32 32)">
+    <polygon points="32,20 35,29 44,32 35,35 32,44 29,35 20,32 29,29" fill="#FFF5D7" />
+  </g>
+
+  <!-- Central Luminous Core -->
+  <circle cx="32" cy="32" r="6" fill="url(#rangoliCenter)" stroke="#E85D04" stroke-width="0.8" />
+  <circle cx="32" cy="32" r="2.2" fill="#E85D04" />
+
+  <!-- Outer Traditional Bindi / Dots on Petal Tips -->
+  <circle cx="32" cy="6" r="1.5" fill="#FFF5D7" />
+  <circle cx="32" cy="58" r="1.5" fill="#FFF5D7" />
+  <circle cx="6" cy="32" r="1.5" fill="#FFF5D7" />
+  <circle cx="58" cy="32" r="1.5" fill="#FFF5D7" />
+  <circle cx="50" cy="14" r="1.5" fill="#FFF5D7" />
+  <circle cx="14" cy="50" r="1.5" fill="#FFF5D7" />
+  <circle cx="50" cy="50" r="1.5" fill="#FFF5D7" />
+  <circle cx="14" cy="14" r="1.5" fill="#FFF5D7" />
+</svg>
